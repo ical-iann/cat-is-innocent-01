@@ -286,6 +286,18 @@ def draw():
         y = 124 + 27 * math.sin(t) - 14 * math.cos(t)
         ellipse(x, y, 12, 12, GOLD)
 
+    # a few sparkles around the halo, selling the innocence a bit hard
+    def sparkle(cx, cy, r):
+        w = r * 0.22
+        poly([(cx, cy - r), (cx + w, cy - w), (cx + r, cy),
+              (cx + w, cy + w), (cx, cy + r), (cx - w, cy + w),
+              (cx - r, cy), (cx - w, cy - w)], GOLD)
+        ellipse(cx, cy, w * 0.9, w * 0.9, WHITE)
+
+    sparkle(472, 96, 24)
+    sparkle(812, 84, 19)
+    sparkle(836, 176, 14)
+
     # the trail itself, in the clear foreground of the rug, marching
     # from the spill straight to the one blue paw
     pawprint(356, 934, 38, 0.35)
